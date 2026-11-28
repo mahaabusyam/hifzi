@@ -1,0 +1,686 @@
+[
+  {
+    "id": 1,
+    "name": "الفاتحة",
+    "ayahCount": 7,
+    "place": "makki"
+  },
+  {
+    "id": 2,
+    "name": "البقرة",
+    "ayahCount": 286,
+    "place": "madani"
+  },
+  {
+    "id": 3,
+    "name": "آل عمران",
+    "ayahCount": 200,
+    "place": "madani"
+  },
+  {
+    "id": 4,
+    "name": "النساء",
+    "ayahCount": 176,
+    "place": "madani"
+  },
+  {
+    "id": 5,
+    "name": "المائدة",
+    "ayahCount": 120,
+    "place": "madani"
+  },
+  {
+    "id": 6,
+    "name": "الأنعام",
+    "ayahCount": 165,
+    "place": "makki"
+  },
+  {
+    "id": 7,
+    "name": "الأعراف",
+    "ayahCount": 206,
+    "place": "makki"
+  },
+  {
+    "id": 8,
+    "name": "الأنفال",
+    "ayahCount": 75,
+    "place": "madani"
+  },
+  {
+    "id": 9,
+    "name": "التوبة",
+    "ayahCount": 129,
+    "place": "madani"
+  },
+  {
+    "id": 10,
+    "name": "يونس",
+    "ayahCount": 109,
+    "place": "makki"
+  },
+  {
+    "id": 11,
+    "name": "هود",
+    "ayahCount": 123,
+    "place": "makki"
+  },
+  {
+    "id": 12,
+    "name": "يوسف",
+    "ayahCount": 111,
+    "place": "makki"
+  },
+  {
+    "id": 13,
+    "name": "الرعد",
+    "ayahCount": 43,
+    "place": "madani"
+  },
+  {
+    "id": 14,
+    "name": "ابراهيم",
+    "ayahCount": 52,
+    "place": "makki"
+  },
+  {
+    "id": 15,
+    "name": "الحجر",
+    "ayahCount": 99,
+    "place": "makki"
+  },
+  {
+    "id": 16,
+    "name": "النحل",
+    "ayahCount": 128,
+    "place": "makki"
+  },
+  {
+    "id": 17,
+    "name": "الإسراء",
+    "ayahCount": 111,
+    "place": "makki"
+  },
+  {
+    "id": 18,
+    "name": "الكهف",
+    "ayahCount": 110,
+    "place": "makki"
+  },
+  {
+    "id": 19,
+    "name": "مريم",
+    "ayahCount": 98,
+    "place": "makki"
+  },
+  {
+    "id": 20,
+    "name": "طه",
+    "ayahCount": 135,
+    "place": "makki"
+  },
+  {
+    "id": 21,
+    "name": "الأنبياء",
+    "ayahCount": 112,
+    "place": "makki"
+  },
+  {
+    "id": 22,
+    "name": "الحج",
+    "ayahCount": 78,
+    "place": "madani"
+  },
+  {
+    "id": 23,
+    "name": "المؤمنون",
+    "ayahCount": 118,
+    "place": "makki"
+  },
+  {
+    "id": 24,
+    "name": "النور",
+    "ayahCount": 64,
+    "place": "madani"
+  },
+  {
+    "id": 25,
+    "name": "الفرقان",
+    "ayahCount": 77,
+    "place": "makki"
+  },
+  {
+    "id": 26,
+    "name": "الشعراء",
+    "ayahCount": 227,
+    "place": "makki"
+  },
+  {
+    "id": 27,
+    "name": "النمل",
+    "ayahCount": 93,
+    "place": "makki"
+  },
+  {
+    "id": 28,
+    "name": "القصص",
+    "ayahCount": 88,
+    "place": "makki"
+  },
+  {
+    "id": 29,
+    "name": "العنكبوت",
+    "ayahCount": 69,
+    "place": "makki"
+  },
+  {
+    "id": 30,
+    "name": "الروم",
+    "ayahCount": 60,
+    "place": "makki"
+  },
+  {
+    "id": 31,
+    "name": "لقمان",
+    "ayahCount": 34,
+    "place": "makki"
+  },
+  {
+    "id": 32,
+    "name": "السجدة",
+    "ayahCount": 30,
+    "place": "makki"
+  },
+  {
+    "id": 33,
+    "name": "الأحزاب",
+    "ayahCount": 73,
+    "place": "madani"
+  },
+  {
+    "id": 34,
+    "name": "سبإ",
+    "ayahCount": 54,
+    "place": "makki"
+  },
+  {
+    "id": 35,
+    "name": "فاطر",
+    "ayahCount": 45,
+    "place": "makki"
+  },
+  {
+    "id": 36,
+    "name": "يس",
+    "ayahCount": 83,
+    "place": "makki"
+  },
+  {
+    "id": 37,
+    "name": "الصافات",
+    "ayahCount": 182,
+    "place": "makki"
+  },
+  {
+    "id": 38,
+    "name": "ص",
+    "ayahCount": 88,
+    "place": "makki"
+  },
+  {
+    "id": 39,
+    "name": "الزمر",
+    "ayahCount": 75,
+    "place": "makki"
+  },
+  {
+    "id": 40,
+    "name": "غافر",
+    "ayahCount": 85,
+    "place": "makki"
+  },
+  {
+    "id": 41,
+    "name": "فصلت",
+    "ayahCount": 54,
+    "place": "makki"
+  },
+  {
+    "id": 42,
+    "name": "الشورى",
+    "ayahCount": 53,
+    "place": "makki"
+  },
+  {
+    "id": 43,
+    "name": "الزخرف",
+    "ayahCount": 89,
+    "place": "makki"
+  },
+  {
+    "id": 44,
+    "name": "الدخان",
+    "ayahCount": 59,
+    "place": "makki"
+  },
+  {
+    "id": 45,
+    "name": "الجاثية",
+    "ayahCount": 37,
+    "place": "makki"
+  },
+  {
+    "id": 46,
+    "name": "الأحقاف",
+    "ayahCount": 35,
+    "place": "makki"
+  },
+  {
+    "id": 47,
+    "name": "محمد",
+    "ayahCount": 38,
+    "place": "madani"
+  },
+  {
+    "id": 48,
+    "name": "الفتح",
+    "ayahCount": 29,
+    "place": "madani"
+  },
+  {
+    "id": 49,
+    "name": "الحجرات",
+    "ayahCount": 18,
+    "place": "madani"
+  },
+  {
+    "id": 50,
+    "name": "ق",
+    "ayahCount": 45,
+    "place": "makki"
+  },
+  {
+    "id": 51,
+    "name": "الذاريات",
+    "ayahCount": 60,
+    "place": "makki"
+  },
+  {
+    "id": 52,
+    "name": "الطور",
+    "ayahCount": 49,
+    "place": "makki"
+  },
+  {
+    "id": 53,
+    "name": "النجم",
+    "ayahCount": 62,
+    "place": "makki"
+  },
+  {
+    "id": 54,
+    "name": "القمر",
+    "ayahCount": 55,
+    "place": "makki"
+  },
+  {
+    "id": 55,
+    "name": "الرحمن",
+    "ayahCount": 78,
+    "place": "madani"
+  },
+  {
+    "id": 56,
+    "name": "الواقعة",
+    "ayahCount": 96,
+    "place": "makki"
+  },
+  {
+    "id": 57,
+    "name": "الحديد",
+    "ayahCount": 29,
+    "place": "madani"
+  },
+  {
+    "id": 58,
+    "name": "المجادلة",
+    "ayahCount": 22,
+    "place": "madani"
+  },
+  {
+    "id": 59,
+    "name": "الحشر",
+    "ayahCount": 24,
+    "place": "madani"
+  },
+  {
+    "id": 60,
+    "name": "الممتحنة",
+    "ayahCount": 13,
+    "place": "madani"
+  },
+  {
+    "id": 61,
+    "name": "الصف",
+    "ayahCount": 14,
+    "place": "madani"
+  },
+  {
+    "id": 62,
+    "name": "الجمعة",
+    "ayahCount": 11,
+    "place": "madani"
+  },
+  {
+    "id": 63,
+    "name": "المنافقون",
+    "ayahCount": 11,
+    "place": "madani"
+  },
+  {
+    "id": 64,
+    "name": "التغابن",
+    "ayahCount": 18,
+    "place": "madani"
+  },
+  {
+    "id": 65,
+    "name": "الطلاق",
+    "ayahCount": 12,
+    "place": "madani"
+  },
+  {
+    "id": 66,
+    "name": "التحريم",
+    "ayahCount": 12,
+    "place": "madani"
+  },
+  {
+    "id": 67,
+    "name": "الملك",
+    "ayahCount": 30,
+    "place": "makki"
+  },
+  {
+    "id": 68,
+    "name": "القلم",
+    "ayahCount": 52,
+    "place": "makki"
+  },
+  {
+    "id": 69,
+    "name": "الحاقة",
+    "ayahCount": 52,
+    "place": "makki"
+  },
+  {
+    "id": 70,
+    "name": "المعارج",
+    "ayahCount": 44,
+    "place": "makki"
+  },
+  {
+    "id": 71,
+    "name": "نوح",
+    "ayahCount": 28,
+    "place": "makki"
+  },
+  {
+    "id": 72,
+    "name": "الجن",
+    "ayahCount": 28,
+    "place": "makki"
+  },
+  {
+    "id": 73,
+    "name": "المزمل",
+    "ayahCount": 20,
+    "place": "makki"
+  },
+  {
+    "id": 74,
+    "name": "المدثر",
+    "ayahCount": 56,
+    "place": "makki"
+  },
+  {
+    "id": 75,
+    "name": "القيامة",
+    "ayahCount": 40,
+    "place": "makki"
+  },
+  {
+    "id": 76,
+    "name": "الانسان",
+    "ayahCount": 31,
+    "place": "madani"
+  },
+  {
+    "id": 77,
+    "name": "المرسلات",
+    "ayahCount": 50,
+    "place": "makki"
+  },
+  {
+    "id": 78,
+    "name": "النبإ",
+    "ayahCount": 40,
+    "place": "makki"
+  },
+  {
+    "id": 79,
+    "name": "النازعات",
+    "ayahCount": 46,
+    "place": "makki"
+  },
+  {
+    "id": 80,
+    "name": "عبس",
+    "ayahCount": 42,
+    "place": "makki"
+  },
+  {
+    "id": 81,
+    "name": "التكوير",
+    "ayahCount": 29,
+    "place": "makki"
+  },
+  {
+    "id": 82,
+    "name": "الإنفطار",
+    "ayahCount": 19,
+    "place": "makki"
+  },
+  {
+    "id": 83,
+    "name": "المطففين",
+    "ayahCount": 36,
+    "place": "makki"
+  },
+  {
+    "id": 84,
+    "name": "الإنشقاق",
+    "ayahCount": 25,
+    "place": "makki"
+  },
+  {
+    "id": 85,
+    "name": "البروج",
+    "ayahCount": 22,
+    "place": "makki"
+  },
+  {
+    "id": 86,
+    "name": "الطارق",
+    "ayahCount": 17,
+    "place": "makki"
+  },
+  {
+    "id": 87,
+    "name": "الأعلى",
+    "ayahCount": 19,
+    "place": "makki"
+  },
+  {
+    "id": 88,
+    "name": "الغاشية",
+    "ayahCount": 26,
+    "place": "makki"
+  },
+  {
+    "id": 89,
+    "name": "الفجر",
+    "ayahCount": 30,
+    "place": "makki"
+  },
+  {
+    "id": 90,
+    "name": "البلد",
+    "ayahCount": 20,
+    "place": "makki"
+  },
+  {
+    "id": 91,
+    "name": "الشمس",
+    "ayahCount": 15,
+    "place": "makki"
+  },
+  {
+    "id": 92,
+    "name": "الليل",
+    "ayahCount": 21,
+    "place": "makki"
+  },
+  {
+    "id": 93,
+    "name": "الضحى",
+    "ayahCount": 11,
+    "place": "makki"
+  },
+  {
+    "id": 94,
+    "name": "الشرح",
+    "ayahCount": 8,
+    "place": "makki"
+  },
+  {
+    "id": 95,
+    "name": "التين",
+    "ayahCount": 8,
+    "place": "makki"
+  },
+  {
+    "id": 96,
+    "name": "العلق",
+    "ayahCount": 19,
+    "place": "makki"
+  },
+  {
+    "id": 97,
+    "name": "القدر",
+    "ayahCount": 5,
+    "place": "makki"
+  },
+  {
+    "id": 98,
+    "name": "البينة",
+    "ayahCount": 8,
+    "place": "madani"
+  },
+  {
+    "id": 99,
+    "name": "الزلزلة",
+    "ayahCount": 8,
+    "place": "madani"
+  },
+  {
+    "id": 100,
+    "name": "العاديات",
+    "ayahCount": 11,
+    "place": "makki"
+  },
+  {
+    "id": 101,
+    "name": "القارعة",
+    "ayahCount": 11,
+    "place": "makki"
+  },
+  {
+    "id": 102,
+    "name": "التكاثر",
+    "ayahCount": 8,
+    "place": "makki"
+  },
+  {
+    "id": 103,
+    "name": "العصر",
+    "ayahCount": 3,
+    "place": "makki"
+  },
+  {
+    "id": 104,
+    "name": "الهمزة",
+    "ayahCount": 9,
+    "place": "makki"
+  },
+  {
+    "id": 105,
+    "name": "الفيل",
+    "ayahCount": 5,
+    "place": "makki"
+  },
+  {
+    "id": 106,
+    "name": "قريش",
+    "ayahCount": 4,
+    "place": "makki"
+  },
+  {
+    "id": 107,
+    "name": "الماعون",
+    "ayahCount": 7,
+    "place": "makki"
+  },
+  {
+    "id": 108,
+    "name": "الكوثر",
+    "ayahCount": 3,
+    "place": "makki"
+  },
+  {
+    "id": 109,
+    "name": "الكافرون",
+    "ayahCount": 6,
+    "place": "makki"
+  },
+  {
+    "id": 110,
+    "name": "النصر",
+    "ayahCount": 3,
+    "place": "madani"
+  },
+  {
+    "id": 111,
+    "name": "المسد",
+    "ayahCount": 5,
+    "place": "makki"
+  },
+  {
+    "id": 112,
+    "name": "الإخلاص",
+    "ayahCount": 4,
+    "place": "makki"
+  },
+  {
+    "id": 113,
+    "name": "الفلق",
+    "ayahCount": 5,
+    "place": "makki"
+  },
+  {
+    "id": 114,
+    "name": "الناس",
+    "ayahCount": 6,
+    "place": "makki"
+  }
+]

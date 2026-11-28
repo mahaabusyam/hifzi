@@ -60,6 +60,10 @@
   --color-on-accent-container: var(--on-accent-container);
   --color-success-container: var(--success-container);
   --color-on-success-container: var(--on-success-container);
+  --font-sans: var(--font-tajawal), sans-serif;
+  --font-quran: var(--font-amiri-quran), serif;
+  --radius-md: 0.75rem;
+  --radius-control: 0.5rem;
 }
 
 body {
