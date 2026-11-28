@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+:root {
+  --surface: #f9faf6;
+  --surface-lowest: #ffffff;
+  --surface-low: #f3f4f0;
+  --surface-container: #edeeea;
+  --on-surface: #1a1c1a;
+  --on-surface-variant: #414943;
+  --primary: #14422d;
+  --on-primary: #ffffff;
+  --primary-container: #2d5a43;
+  --secondary-container: #d1e5d6;
+  --on-secondary-container: #23342a;
+  --outline: #717973;
+  --outline-variant: #c0c9c1;
+  --accent: #a67b42;
+  --accent-container: #f5ead8;
+  --on-accent-container: #5c3d14;
+  --success-container: #d8f0e3;
+  --on-success-container: #0b3d26;
+}
+
+.dark {
+  --surface: #111412;
+  --surface-lowest: #0c0f0d;
+  --surface-low: #1a1c1a;
+  --surface-container: #1e201e;
+  --on-surface: #e2e3df;
+  --on-surface-variant: #c0c9c1;
+  --primary: #a1d1b4;
+  --on-primary: #063824;
+  --primary-container: #2d5a43;
+  --secondary-container: #394b40;
+  --on-secondary-container: #d3e7d9;
+  --outline: #8b938c;
+  --outline-variant: #414943;
+  --accent-container: #3a2e1c;
+  --on-accent-container: #f5ead8;
+  --success-container: #12382a;
+  --on-success-container: #d8f0e3;
+}
+
+@theme inline {
+  --color-surface: var(--surface);
+  --color-surface-lowest: var(--surface-lowest);
+  --color-surface-low: var(--surface-low);
+  --color-surface-container: var(--surface-container);
+  --color-on-surface: var(--on-surface);
+  --color-on-surface-variant: var(--on-surface-variant);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-primary-container: var(--primary-container);
+  --color-secondary-container: var(--secondary-container);
+  --color-on-secondary-container: var(--on-secondary-container);
+  --color-outline: var(--outline);
+  --color-outline-variant: var(--outline-variant);
+  --color-accent: var(--accent);
+  --color-accent-container: var(--accent-container);
+  --color-on-accent-container: var(--on-accent-container);
+  --color-success-container: var(--success-container);
+  --color-on-success-container: var(--on-success-container);
+}
+
+body {
+  background: var(--surface);
+  color: var(--on-surface);
+}
