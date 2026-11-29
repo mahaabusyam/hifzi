@@ -17,9 +17,12 @@ export default function SurahPlayer({ surahId }: { surahId: number }) {
   const [duration, setDuration] = useState(0);
   const [volume, setVolume] = useState(0.85);
 
-  useEffect(() => {
-    if (audioRef.current) audioRef.current.volume = volume;
-  }, [volume]);
+    useEffect(() => {
+    const audio = audioRef.current;
+    return () => {
+      audio?.pause();
+    };
+  }, []);
 
   async function toggle() {
     const audio = audioRef.current;
