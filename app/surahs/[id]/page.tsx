@@ -7,6 +7,7 @@ import AyahList from "@/components/surah/AyahList";
 import SurahProgress from "@/components/surah/SurahProgress";
 import { getSurahContent } from "@/lib/quran";
 import { getSurah, PLACE_LABEL, surahs } from "@/lib/surahs";
+import SurahNav from "@/components/surah/SurahNav";
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -73,6 +74,7 @@ async function SurahDetails({ params }: PageProps) {
           بدّل حالة كل آية عبر زرّي «حفظت» و«سمعت».
         </p>
       </header>
+       <SurahNav surahId={surah.id} />
 
       {basmala && (
         <p className="py-2 text-center font-quran text-[28px] leading-[54px] text-primary">
@@ -80,7 +82,8 @@ async function SurahDetails({ params }: PageProps) {
         </p>
       )}
 
-      <AyahList surahId={surah.id} ayahs={content.ayahs} />
+      <AyahList   surahId={surah.id}   surahName={surah.name}   ayahs={content.ayahs} />
+       <SurahNav surahId={surah.id} />
     </>
   );
 }

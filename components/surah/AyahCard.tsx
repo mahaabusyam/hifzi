@@ -1,6 +1,6 @@
 "use client";
 
-import { CircleCheck, Headphones } from "lucide-react";
+import { BookOpen, CircleCheck, Headphones } from "lucide-react";
 import type { AyahField, AyahKey } from "@/lib/types";
 import { useProgress } from "@/store/progress";
 
@@ -8,6 +8,7 @@ interface AyahCardProps {
   surahId: number;
   n: number;
   text: string;
+  onOpenTafsir: () => void;
 }
 
 const BASE =
@@ -19,7 +20,12 @@ const MEMORIZED =
 const LISTENED =
   "border-on-accent-container/20 bg-accent-container text-on-accent-container";
 
-export default function AyahCard({ surahId, n, text }: AyahCardProps) {
+export default function AyahCard({
+  surahId,
+  n,
+  text,
+  onOpenTafsir,
+}: AyahCardProps) {
   const key: AyahKey = `${surahId}:${n}`;
   const hydrated = useProgress((s) => s.hydrated);
   const state = useProgress((s) => s.ayahs[key]);
@@ -46,26 +52,39 @@ export default function AyahCard({ surahId, n, text }: AyahCardProps) {
         </span>
       </p>
 
-      <div className="flex items-center gap-2 border-t border-outline-variant/60 pt-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-outline-variant/60 pt-3">
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            disabled={!hydrated}
+            aria-pressed={memorized}
+            onClick={() => toggle("memorized")}
+            className={`${BASE} ${memorized ? MEMORIZED : IDLE}`}
+          >
+            <CircleCheck size={18} aria-hidden="true" />
+            حفظت
+          </button>
+          <button
+            type="button"
+            disabled={!hydrated}
+            aria-pressed={listened}
+            onClick={() => toggle("listened")}
+            className={`${BASE} ${listened ? LISTENED : IDLE}`}
+          >
+            <Headphones size={18} aria-hidden="true" />
+            سمعت
+          </button>
+        </div>
         <button
           type="button"
-          disabled={!hydrated}
-          aria-pressed={memorized}
-          onClick={() => toggle("memorized")}
-          className={`${BASE} ${memorized ? MEMORIZED : IDLE}`}
+          onClick={() => {
+            onOpenTafsir();
+            setLastOpened({ surah: surahId, ayah: n });
+          }}
+          className="inline-flex min-h-9 items-center gap-1 rounded-control px-3 text-xs font-bold text-primary transition-colors duration-150 hover:bg-secondary-container/40"
         >
-          <CircleCheck size={18} aria-hidden="true" />
-          حفظت
-        </button>
-        <button
-          type="button"
-          disabled={!hydrated}
-          aria-pressed={listened}
-          onClick={() => toggle("listened")}
-          className={`${BASE} ${listened ? LISTENED : IDLE}`}
-        >
-          <Headphones size={18} aria-hidden="true" />
-          سمعت
+          <BookOpen size={18} aria-hidden="true" />
+          التفسير
         </button>
       </div>
     </article>
