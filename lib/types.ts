@@ -23,3 +23,15 @@ export interface QuizResult {
   correct: number;
   total: number;
 }
+
+export interface Ayah {
+  n: number;
+  text: string;
+  tafsir: string | null;
+  tafsirFrom?: number;
+}
+
+export interface SurahContent {
+  id: number;
+  ayahs: Ayah[];
+}
