@@ -9,7 +9,7 @@ import { useProgress } from "@/store/progress";
 export default function ActivityCard() {
   const hydrated = useProgress((s) => s.hydrated);
   const lastOpened = useProgress((s) => s.lastOpened);
-  const lastQuiz = useProgress((s) => s.lastQuiz);
+  const lastQuiz = useProgress((s) => s.quizHistory[0] ?? null);
 
   if (!hydrated) {
     return (

@@ -4,7 +4,7 @@ import { buildQuiz, canon, isCorrect } from "./quiz";
 import type { Ayah, SurahContent } from "./types";
 
 function loadSurah(id: number): Ayah[] {
-  const file = readFileSync(`data/quran/${id}.json`, "utf8");
+  const file = readFileSync(`public/quran/${id}.json`, "utf8");
   return (JSON.parse(file) as SurahContent).ayahs;
 }
 

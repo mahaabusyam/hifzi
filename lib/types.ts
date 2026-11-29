@@ -22,6 +22,12 @@ export interface QuizResult {
   surah: number;
   correct: number;
   total: number;
+  at: number;
+}
+
+export interface ReviewEntry {
+  misses: number;
+  updatedAt: number;
 }
 
 export interface Ayah {

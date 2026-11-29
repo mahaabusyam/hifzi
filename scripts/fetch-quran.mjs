@@ -40,7 +40,7 @@ async function getTafsir(surahId, expected) {
   return all;
 }
 
-await mkdir("data/quran", { recursive: true });
+await mkdir("public/quran", { recursive: true });
 const grouped = [];
 
 for (const surah of surahs) {
@@ -87,7 +87,7 @@ for (const surah of surahs) {
   });
 
   await writeFile(
-    `data/quran/${surah.id}.json`,
+    `public/quran/${surah.id}.json`,
     JSON.stringify({ id: surah.id, ayahs }),
   );
   if (surah.id % 10 === 0 || surah.id === 114) {

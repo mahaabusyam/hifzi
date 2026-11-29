@@ -19,6 +19,9 @@
   --on-accent-container: #5c3d14;
   --success-container: #d8f0e3;
   --on-success-container: #0b3d26;
+  --error: #ba1a1a;
+  --error-container: #ffdad6;
+  --on-error-container: #93000a;
 }
 
 .dark {
@@ -39,6 +42,9 @@
   --on-accent-container: #f5ead8;
   --success-container: #12382a;
   --on-success-container: #d8f0e3;
+  --error: #ffb4ab;
+  --error-container: #93000a;
+  --on-error-container: #ffdad6;
 }
 
 @theme inline {
@@ -64,6 +70,9 @@
   --font-quran: var(--font-amiri-quran), serif;
   --radius-md: 0.75rem;
   --radius-control: 0.5rem;
+  --color-error: var(--error);
+  --color-error-container: var(--error-container);
+  --color-on-error-container: var(--on-error-container);
 }
 
 body {

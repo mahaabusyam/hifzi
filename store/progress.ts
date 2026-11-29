@@ -6,7 +6,10 @@ import type {
   AyahState,
   LastOpened,
   QuizResult,
+  ReviewEntry,
 } from "@/lib/types";
+
+const HISTORY_LIMIT = 20;
 
 interface ProgressStore {
   hydrated: boolean;
@@ -14,13 +17,17 @@ interface ProgressStore {
   reviewSurah: number;
   ayahs: Partial<Record<AyahKey, AyahState>>;
   lastOpened: LastOpened | null;
-  lastQuiz: QuizResult | null;
+  quizHistory: QuizResult[];
+  needsReview: Partial<Record<AyahKey, ReviewEntry>>;
   setHydrated: () => void;
   setUserName: (name: string) => void;
   setReviewSurah: (surah: number) => void;
   toggleAyah: (key: AyahKey, field: AyahField) => void;
   setLastOpened: (value: LastOpened) => void;
-  setLastQuiz: (value: QuizResult) => void;
+  recordQuiz: (
+    result: Omit<QuizResult, "at">,
+    answers: { key: AyahKey; correct: boolean }[],
+  ) => void;
 }
 
 export const useProgress = create<ProgressStore>()(
@@ -31,13 +38,13 @@ export const useProgress = create<ProgressStore>()(
       reviewSurah: 67,
       ayahs: {},
       lastOpened: null,
-      lastQuiz: null,
+      quizHistory: [],
+      needsReview: {},
 
       setHydrated: () => set({ hydrated: true }),
       setUserName: (userName) => set({ userName }),
       setReviewSurah: (reviewSurah) => set({ reviewSurah }),
       setLastOpened: (lastOpened) => set({ lastOpened }),
-      setLastQuiz: (lastQuiz) => set({ lastQuiz }),
 
       toggleAyah: (key, field) =>
         set((state) => {
@@ -57,6 +64,29 @@ export const useProgress = create<ProgressStore>()(
             },
           };
         }),
+
+      recordQuiz: (result, answers) =>
+        set((state) => {
+          const now = Date.now();
+          const needsReview = { ...state.needsReview };
+          for (const { key, correct } of answers) {
+            if (correct) {
+              delete needsReview[key];
+            } else {
+              needsReview[key] = {
+                misses: (needsReview[key]?.misses ?? 0) + 1,
+                updatedAt: now,
+              };
+            }
+          }
+          return {
+            quizHistory: [{ ...result, at: now }, ...state.quizHistory].slice(
+              0,
+              HISTORY_LIMIT,
+            ),
+            needsReview,
+          };
+        }),
     }),
     {
       name: "hifzi-progress",
@@ -68,7 +98,8 @@ export const useProgress = create<ProgressStore>()(
         reviewSurah: s.reviewSurah,
         ayahs: s.ayahs,
         lastOpened: s.lastOpened,
-        lastQuiz: s.lastQuiz,
+        quizHistory: s.quizHistory,
+        needsReview: s.needsReview,
       }),
       onRehydrateStorage: () => (state) => {
         state?.setHydrated();
