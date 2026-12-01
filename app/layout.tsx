@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Tajawal, Amiri_Quran } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
@@ -22,6 +22,12 @@ const amiriQuran = Amiri_Quran({
 export const metadata: Metadata = {
   title: { default: "حفظي", template: "%s | حفظي" },
   description: "متابعة حفظ القرآن الكريم ومراجعته اليومية",
+  applicationName: "حفظي",
+  appleWebApp: { capable: true, title: "حفظي", statusBarStyle: "default" },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#14422D",
 };
 
 export default function RootLayout({
