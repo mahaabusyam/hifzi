@@ -4,6 +4,7 @@ import "./globals.css";
 import Header from "@/components/Header";
 import StoreHydrator from "@/components/StoreHydrator";
 import ProfileDialog from "@/components/ProfileDialog";
+import { SerwistProvider } from "./serwist";
 
 const tajawal = Tajawal({
   subsets: ["arabic", "latin"],
@@ -41,12 +42,18 @@ export default function RootLayout({
       dir="rtl"
       className={`${tajawal.variable} ${amiriQuran.variable}`}
     >
-      <body className="min-h-screen font-sans antialiased">
-  <StoreHydrator />
-<Header />
-{children}
-<ProfileDialog />
-</body>
+            <body className="min-h-screen font-sans antialiased">
+        <SerwistProvider
+          swUrl="/sw.js"
+          disable={process.env.NODE_ENV === "development"}
+          reloadOnOnline={false}
+        >
+          <StoreHydrator />
+          <Header />
+          {children}
+          <ProfileDialog />
+        </SerwistProvider>
+      </body>
     </html>
   );
 }
