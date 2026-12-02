@@ -5,6 +5,7 @@ import Header from "@/components/Header";
 import StoreHydrator from "@/components/StoreHydrator";
 import ProfileDialog from "@/components/ProfileDialog";
 import { SerwistProvider } from "./serwist";
+import OfflineStatus from "@/components/pwa/OfflineStatus";
 
 const tajawal = Tajawal({
   subsets: ["arabic", "latin"],
@@ -52,6 +53,7 @@ export default function RootLayout({
           <Header />
           {children}
           <ProfileDialog />
+          <OfflineStatus />
         </SerwistProvider>
       </body>
     </html>
