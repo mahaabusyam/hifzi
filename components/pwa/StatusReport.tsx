@@ -46,33 +46,65 @@ export default function StatusReport() {
     const [attempt, setAttempt] = useState<string[]>([]);
 
   async function tryRegister() {
-    const out: string[] = [];
-    try {
-      const res = await fetch("/sw.js", { cache: "no-store" });
-      out.push(`GET /sw.js → ${res.status} | ${res.headers.get("content-type")}`);
-      const text = await res.text();
-      out.push(
-        `الحجم: ${text.length} حرف | يبدأ بـ: ${text.slice(0, 60).replace(/\s+/g, " ")}`,
-      );
-    } catch (e) {
-      out.push(`فشل جلب sw.js: ${String(e)}`);
+  const out: string[] = [];
+
+  try {
+    const res = await fetch("/sw.js", { cache: "no-store" });
+    out.push(
+      `GET /sw.js → ${res.status} | ${res.headers.get("content-type")}`,
+    );
+
+    const text = await res.text();
+    out.push(
+      `الحجم: ${text.length} حرف | يبدأ بـ: ${text.slice(0, 60).replace(/\s+/g, " ")}`,
+    );
+
+    const urls = Array.from(
+      text.matchAll(/"?url"?:"([^"]+)"/g),
+      (m) => m[1],
+    );
+
+    out.push(`عناصر قائمة التخزين: ${urls.length}`);
+
+    const groups = new Map<string, number>();
+
+    for (const u of urls) {
+      const key = u.startsWith("/_next/static/")
+        ? `/_next/static/*.${u.split(".").pop()}`
+        : u.replace(/\d+/g, "N");
+
+      groups.set(key, (groups.get(key) ?? 0) + 1);
     }
-    for (const type of ["module", "classic"] as const) {
-      try {
-        const reg = await navigator.serviceWorker.register("/sw.js", {
-          scope: "/",
-          type,
-        });
-        out.push(`تسجيل (${type}) نجح، النطاق: ${reg.scope}`);
-        break;
-      } catch (e) {
-        out.push(
-          `تسجيل (${type}) فشل: ${e instanceof Error ? `${e.name}: ${e.message}` : String(e)}`,
-        );
-      }
+
+    for (const [key, n] of [...groups]
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 14)) {
+      out.push(`  ${n} × ${key}`);
     }
-    setAttempt(out);
+  } catch (e) {
+    out.push(`فشل جلب sw.js: ${String(e)}`);
   }
+
+  for (const type of ["module", "classic"] as const) {
+    try {
+      const reg = await navigator.serviceWorker.register("/sw.js", {
+        scope: "/",
+        type,
+      });
+
+      out.push(`تسجيل (${type}) نجح، النطاق: ${reg.scope}`);
+      break;
+    } catch (e) {
+      out.push(
+        `تسجيل (${type}) فشل: ${
+          e instanceof Error ? `${e.name}: ${e.message}` : String(e)
+        }`,
+      );
+    }
+  }
+
+  setAttempt(out);
+}
 
   async function refresh() {
     setLines(await collect());
