@@ -43,6 +43,36 @@ async function collect(): Promise<string[]> {
 
 export default function StatusReport() {
   const [lines, setLines] = useState<string[] | null>(null);
+    const [attempt, setAttempt] = useState<string[]>([]);
+
+  async function tryRegister() {
+    const out: string[] = [];
+    try {
+      const res = await fetch("/sw.js", { cache: "no-store" });
+      out.push(`GET /sw.js → ${res.status} | ${res.headers.get("content-type")}`);
+      const text = await res.text();
+      out.push(
+        `الحجم: ${text.length} حرف | يبدأ بـ: ${text.slice(0, 60).replace(/\s+/g, " ")}`,
+      );
+    } catch (e) {
+      out.push(`فشل جلب sw.js: ${String(e)}`);
+    }
+    for (const type of ["module", "classic"] as const) {
+      try {
+        const reg = await navigator.serviceWorker.register("/sw.js", {
+          scope: "/",
+          type,
+        });
+        out.push(`تسجيل (${type}) نجح، النطاق: ${reg.scope}`);
+        break;
+      } catch (e) {
+        out.push(
+          `تسجيل (${type}) فشل: ${e instanceof Error ? `${e.name}: ${e.message}` : String(e)}`,
+        );
+      }
+    }
+    setAttempt(out);
+  }
 
   async function refresh() {
     setLines(await collect());
@@ -72,6 +102,22 @@ export default function StatusReport() {
       >
         حدّث
       </button>
+            <button
+        type="button"
+        onClick={tryRegister}
+        className="min-h-10 w-fit rounded-control bg-primary px-4 text-sm font-bold text-on-primary hover:bg-primary-container"
+      >
+        جرّب التسجيل الآن
+      </button>
+      {attempt.length > 0 && (
+        <ul className="flex flex-col gap-1 rounded-control bg-surface-low p-4 text-sm">
+          {attempt.map((line, i) => (
+            <li key={i} dir="auto" className="whitespace-pre-wrap">
+              {line}
+            </li>
+          ))}
+        </ul>
+      )}
     </section>
   );
 }
